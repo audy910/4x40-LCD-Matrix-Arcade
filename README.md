@@ -135,15 +135,33 @@ You have 3 frogs and 40 seconds for each one. You score for every new column rea
 
 ## Configuration
 
-Options and tuning values are `#define`s near the top of [src/main.cpp](src/main.cpp):
+Hardware options live at the top of [src/arcade.h](src/arcade.h). Each game has its own file in [src/](src/) with its tuning `#define`s at the top:
 
-| Define | What it does |
+| Define | Where | What it does |
+|---|---|---|
+| `JOY_X_INVERT` | `arcade.h` | Set to `1` if left and right come out swapped |
+| `ENABLE_JUMP` | `arcade.h` | `0` disables the button and Temple Run jumps |
+| `ENABLE_SLIDE` | `arcade.h` | `0` disables Temple Run slides |
+| `JOY_HI` / `JOY_LO` | `arcade.h` | Joystick dead-zone thresholds |
+| `STEP_MS_*` and others | `temple_run.cpp` | Temple Run speed and difficulty |
+| `SN_*` | `snake.cpp` | Snake speed |
+| `FL_*` | `flappy_bird.cpp` | Flappy Bird physics and pipes |
+| `TT_*` | `tetris.cpp` | Tetris speed and controls |
+| `FR_*` | `frogger.cpp` | Frogger lanes, timer and scoring |
+
+### Source layout
+
+| File | Contents |
 |---|---|
-| `JOY_X_INVERT` | Set to `1` if left and right come out swapped |
-| `ENABLE_JUMP` | `0` disables the button and Temple Run jumps |
-| `ENABLE_SLIDE` | `0` disables Temple Run slides |
-| `JOY_HI` / `JOY_LO` | Joystick dead-zone thresholds |
-| `STEP_MS_*`, `SN_*`, `FL_*`, `TT_*`, `FR_*` | Speed and difficulty for each game |
+| `main.cpp` | Game registry, home screen, main loop |
+| `arcade.h` | Wiring, layout and shared declarations |
+| `lcd.cpp` | Dual-controller LCD driver and frame buffer |
+| `input.cpp` | Joystick, button and speed knob |
+| `core.cpp` | Timer, random numbers, best scores, shared screens |
+| `games.h` | The five functions every game provides |
+| `temple_run.cpp`, `snake.cpp`, `flappy_bird.cpp`, `tetris.cpp`, `frogger.cpp` | One file per game |
+
+To add a game, write a new file with the five functions from `games.h`, add it to the `GAME_*` list in `arcade.h` and to the registry in `main.cpp`.
 
 To reverse the speed knob, swap its two outer legs.
 
